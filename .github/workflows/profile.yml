@@ -21,13 +21,27 @@ jobs:
           outputs: |
             graphics/snake.svg?color_snake=#7950f2
             graphics/snake-dark.svg?palette=github-dark&color_snake=#bf9bff
-      - uses: stats-organization/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
-        with:
-          card: stats
-          options: username=devpratyushh&show_icons=true&hide_border=true&bg_color=101923&title_color=56d6bd&icon_color=56d6bd&text_color=e6edf3&card_width=495
-          path: graphics/stats.svg
-          token: ${{ github.token }}
-          fail_on_error: true
+      - name: Summarise public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate 'users/devpratyushh/repos?type=owner&per_page=100' --slurp > "$RUNNER_TEMP/repos.json"
+          python3 - "$RUNNER_TEMP/repos.json" <<'PYTHON'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              repos = [r for page in json.load(f) for r in page if not r["fork"] and not r["private"]]
+          assert repos
+          rows = [("Repositories", len(repos)), ("Stars received", sum(r["stargazers_count"] for r in repos)),
+                  ("Forks received", sum(r["forks_count"] for r in repos))]
+          with open("graphics/stats.svg", "w") as out:
+              print('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195">', file=out)
+              print('<rect width="495" height="195" rx="5" fill="#101923"/><g font-family="sans-serif" font-size="16" fill="#e6edf3">', file=out)
+              print('<text x="30" y="39" font-weight="bold">Public repositories (excluding forks)</text>', file=out)
+              for i, (label, count) in enumerate(rows):
+                  y = 83 + i * 36
+                  print(f'<text x="30" y="{y}">{label}</text><text x="460" y="{y}" text-anchor="end">{count}</text>', file=out)
+              print('</g></svg>', file=out)
+          PYTHON
       - name: Publish SVGs
         run: |
           git config user.name 'github-actions[bot]'
