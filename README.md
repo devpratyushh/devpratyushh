@@ -1,14 +1,17 @@
+<a name="opening"></a>
 <div align="center">
 
-<sub>DEVPRATYUSHH　 /　 DIRECTOR’S CUT</sub>
+<sub>🎬　DEVPRATYUSHH　 /　 DIRECTOR’S CUT</sub>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2400&pause=1100&color=2BAE98&center=true&width=340&lines=01+%2F+Disposable+chat+rooms;02+%2F+Self-hosted+cinema;03+%2F+Data+in+the+wild" alt="Chat rooms, self-hosted cinema and data in the wild" />
 
-# Hey, I am Pratyush Mishra.
+# Hey, I am Pratyush Mishra. 👋
 
 I built disposable chat rooms. Six years later, the repo is still here.
 
 **Computer Science & Data Science · CSVTU · India**
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827) ![Python](https://img.shields.io/badge/Python-306998?style=for-the-badge&logo=python&logoColor=white) ![Jellyfin](https://img.shields.io/badge/Jellyfin-6945A5?style=for-the-badge&logo=jellyfin&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-1265BC?style=for-the-badge&logo=docker&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-C94212?style=for-the-badge&logo=ubuntu&logoColor=white)
 
 [Projects](#now-playing) · [Research](#research-notebook) · [Open source](#open-source) · [Flashback](#bonus-footage) · [All repositories ↗](https://github.com/devpratyushh?tab=repositories)
 
@@ -20,9 +23,11 @@ I like building things people can use together. That started with a chat room, g
 
 These days I also spend a lot of time with household surveys and genetic data. In both projects, I’m curious about what gets lost when you use one population’s data to make decisions about another.
 
-## Now playing
+<a name="now-playing"></a>
 
-### 01　[Mellettem](https://github.com/devpratyushh/Samerow-V2)　·　Movie nights across time zones
+## 🍿 Now playing
+
+### 🎧　01　[Mellettem](https://github.com/devpratyushh/Samerow-V2)　·　Movie nights across time zones
 
 Two people are watching the same film. One wants the original audio with subtitles. The other wants a dub. When someone pauses to get snacks, both screens should stop.
 
@@ -30,7 +35,7 @@ That’s the split I built around in Mellettem. Friends share a playback timelin
 
 `JavaScript` `Jellyfin` `Playback synchronisation`
 
-### 02　[WBJEE Predictor](https://github.com/devpratyushh/WBJEE-PREDICTOR)　·　After the rank comes the spreadsheet
+### 🎓　02　[WBJEE Predictor](https://github.com/devpratyushh/WBJEE-PREDICTOR)　·　After the rank comes the spreadsheet
 
 Once you have an entrance exam rank, the next question is which college and branch combinations to put on your list. I built a Python project to explore that question using past counselling cutoffs.
 
@@ -38,15 +43,17 @@ A closing rank tells you where a previous round ended. I’d use it to build a s
 
 `Python` `Admissions data` `Decision support`
 
-### 03　[Homelab v1](https://github.com/devpratyushh/homelab-v1-archive)　·　One VM, ten-plus services
+### 🖥️　03　[Homelab v1](https://github.com/devpratyushh/homelab-v1-archive)　·　One VM, ten-plus services
 
 I put more than ten services on a single Ubuntu Server 24.04 LTS virtual machine and managed them with Docker Compose. I’ve kept the first version around as a snapshot of the trade-off. One machine made the whole setup easy to find. It also gave everything the same point of failure.
 
 `Ubuntu Server` `Docker Compose` `Self-hosting`
 
-## Research notebook
+<a name="research-notebook"></a>
 
-### IIT Bombay · Food distribution and public policy
+## 🔬 Research notebook
+
+### 🌾 IIT Bombay · Food distribution and public policy
 
 **How much does a statewide average hide about what families eat?**
 
@@ -61,7 +68,7 @@ There’s a limit to what that comparison tells us. The grain a household obtain
 
 </details>
 
-### IIT Bhilai · Computational genomics
+### 🧬 IIT Bhilai · Computational genomics
 
 **Do the same genetic markers tell us as much in different populations?**
 
@@ -76,13 +83,17 @@ I compare marker frequencies and these patterns of inheritance across reference 
 
 </details>
 
-## Open source
+<a name="open-source"></a>
 
-**[Nectarlink · Device batteries in the desktop tray](https://github.com/devpratyushh/nectarlink/commit/ab2811abe876c5a939f7fb3ddd94f1429fa08358)**
+## 🛠️ Open source
+
+🔋 **[Nectarlink · Device batteries in the desktop tray](https://github.com/devpratyushh/nectarlink/commit/ab2811abe876c5a939f7fb3ddd94f1429fa08358)**
 
 A tooltip only has so much room. For [issue #1846](https://github.com/thtbee/nectarlink/issues/1846), I added a read-only menu row for each reported battery. Disconnected devices disappear from the list, and the stop-sharing command stays at the top so it’s always in the same place.
 
-## Bonus footage
+<a name="bonus-footage"></a>
+
+## 🎞️ Bonus footage
 
 <details>
 <summary><b>Rewind to the early JavaScript years</b></summary>
@@ -93,10 +104,10 @@ I still like the idea of giving people a place to hang out online. These days it
 
 </details>
 
-Away from the terminal, I shoot photos and make short films. If you’ve built something for watching movies together, I’d love to hear how you handle the moment someone’s Wi-Fi gives up.
+📷 Away from the terminal, I shoot photos and make short films. If you’ve built something for watching movies together, I’d love to hear how you handle the moment someone’s Wi-Fi gives up.
 
 <div align="center">
 
-[Back to the opening credits ↑](#hey-i-am-pratyush-mishra)
+[Back to the opening credits ↑](#opening)
 
 </div>
