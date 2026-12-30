@@ -1,0 +1,43 @@
+name: Refresh profile graphics
+on:
+  schedule:
+    - cron: '23 0,12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/profile.yml]
+permissions:
+  contents: write
+concurrency: profile-graphics
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: devpratyushh
+          outputs: |
+            graphics/snake.svg?color_snake=#7950f2
+            graphics/snake-dark.svg?palette=github-dark&color_snake=#bf9bff
+      - uses: stats-organization/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
+        with:
+          card: stats
+          options: username=devpratyushh&show_icons=true&hide_border=true&bg_color=101923&title_color=56d6bd&icon_color=56d6bd&text_color=e6edf3&card_width=495
+          path: graphics/stats.svg
+          token: ${{ github.token }}
+          fail_on_error: true
+      - name: Publish SVGs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add graphics/*.svg
+          tree=$(git write-tree)
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/graphics; then
+            git fetch origin refs/heads/graphics
+            parent=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree:graphics" "${parent[@]}" -m 'Refresh profile graphics')
+          git push origin "$commit:refs/heads/graphics"
