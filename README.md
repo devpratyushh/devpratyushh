@@ -1,6 +1,6 @@
 # Pratyush Mishra
 
-Computer Science and Data Science · CSVTU, India · **On GitHub since May 2020**
+Computer Science and Data Science · CSVTU, India · 6 years on GitHub
 
 I study how well findings from one population apply to another. My current work spans household consumption in India and the genetics of fetal haemoglobin.
 
